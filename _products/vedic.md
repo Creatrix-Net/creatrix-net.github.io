@@ -9,6 +9,7 @@ giscus_comments: true
 related_posts: false
 related_publications: false
 tabs: true
+github: https://github.com/Dhruvacube/vedic
 img: /assets/img/products/dronedogfight.jpeg
 toc:
   sidebar: left
@@ -119,6 +120,12 @@ Autonomous mid-air capture of non-cooperative, maneuvering micro aerial vehicles
 
 Developed at [Creative Net](https://thecreativenet.in), **VEDIC** (*Velocity-Extended Dynamic Interceptor Control*) began as a kinematic velocity-pursuit architecture published at [**IEEE SPACE 2026**](https://ieeexplore.ieee.org/document/11741958) (DOI: [`10.1109/SPACE70111.2026.11741958`](https://doi.org/10.1109/SPACE70111.2026.11741958), hereafter **VEDIC-C**) and has now been substantially upgraded into **VEDIC-X** — an estimation-coupled predictive guidance and terminal control framework submitted to *IEEE Transactions on Aerospace and Electronic Systems (TAES)*.
 
+<div class="vedic-meta-bar">
+  <a class="vedic-pill vedic-pill-accent" href="https://github.com/Dhruvacube/vedic" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>&nbsp; GitHub · Dhruvacube/vedic</a>
+  <a class="vedic-pill" href="https://ieeexplore.ieee.org/document/11741958" target="_blank" rel="noopener">VEDIC v1 · IEEE Xplore (#11741958)</a>
+  <a class="vedic-pill" href="https://doi.org/10.1109/SPACE70111.2026.11741958" target="_blank" rel="noopener">DOI: 10.1109/SPACE70111.2026.11741958</a>
+</div>
+
 <div class="vedic-kpis">
   <div class="vedic-kpi-card">
     <div class="vedic-kpi-value">95.9%</div>
@@ -147,7 +154,7 @@ Use the tabs below to explore the upgraded **VEDIC-X** journal formulation, comp
 <div class="vedic-meta-bar">
   <span class="vedic-pill vedic-pill-accent">VEDIC-X · Upgraded Framework</span>
   <span class="vedic-pill">IEEE Trans. Aerospace &amp; Electronic Systems (Special Section on IEEE SPACE 2026)</span>
-  <span class="vedic-pill">23,000+ Monte Carlo &amp; 12-State SE(3) 6-DOF Trials</span>
+  <a class="vedic-pill" href="https://github.com/Dhruvacube/vedic" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>&nbsp; Dhruvacube/vedic</a>
 </div>
 
 ## Why VEDIC-C needed an upgrade: three post-conference pathologies
