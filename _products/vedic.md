@@ -118,7 +118,7 @@ _styles: >
 
 Autonomous mid-air capture of non-cooperative, maneuvering micro aerial vehicles (MAVs) by an agile multirotor pursuer is fundamentally different from classical missile interception. Rotorcraft-versus-rotorcraft engagements operate at fractional speed ratios ($$\nu = \lVert v_t \rVert / v_{\max} \in [0.4, 0.9]$$), underactuated $$\mathrm{SE}(3)$$ tilt-to-translate lag, noisy range-dependent onboard sensors, and transport latency — regimes where Proportional Navigation saturates bank limits and Pure Pursuit degenerates into tail chases.
 
-Developed at [Creative Net](https://thecreativenet.in), **VEDIC** (*Velocity-Extended Dynamic Interceptor Control*) began as a kinematic velocity-pursuit architecture published at [**IEEE SPACE 2026**](https://ieeexplore.ieee.org/document/11741958) (DOI: [`10.1109/SPACE70111.2026.11741958`](https://doi.org/10.1109/SPACE70111.2026.11741958), hereafter **VEDIC-C**) and has now been substantially upgraded into **VEDIC-X** — an estimation-coupled predictive guidance and terminal control framework submitted to *IEEE Transactions on Aerospace and Electronic Systems (TAES)*.
+Developed at [Creative Net](https://thecreativenet.in), **VEDIC** (_Velocity-Extended Dynamic Interceptor Control_) began as a kinematic velocity-pursuit architecture published at [**IEEE SPACE 2026**](https://ieeexplore.ieee.org/document/11741958) (DOI: [`10.1109/SPACE70111.2026.11741958`](https://doi.org/10.1109/SPACE70111.2026.11741958), hereafter **VEDIC-C**) and has now been substantially upgraded into **VEDIC-X** — an estimation-coupled predictive guidance and terminal control framework submitted to _IEEE Transactions on Aerospace and Electronic Systems (TAES)_.
 
 <div class="vedic-meta-bar">
   <a class="vedic-pill vedic-pill-accent" href="https://github.com/Dhruvacube/vedic" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>&nbsp; GitHub · Dhruvacube/vedic</a>
@@ -173,7 +173,7 @@ With $$L = 1.05$$, this already produces a **47.9% TTI underestimate at $$\nu = 
 
 ### 2. High-aspect full-velocity blending singularity (Proposition 2)
 
-Inside the terminal window $$\tau \le \tau_{\mathrm{crit}}$$, VEDIC-C linearly blended lead pursuit $$v_{\mathrm{dir}}$$ with the *full* target velocity vector $$\hat{v}_t$$ via $$v_{\mathrm{blend}}^{\mathrm{C}}(\gamma) = (1 - \gamma)v_{\mathrm{dir}} + \gamma \hat{v}_t$$. Whenever the encounter lies in an opposing or oblique hemisphere ($$\hat{r}^\top v_t < 0$$):
+Inside the terminal window $$\tau \le \tau_{\mathrm{crit}}$$, VEDIC-C linearly blended lead pursuit $$v_{\mathrm{dir}}$$ with the _full_ target velocity vector $$\hat{v}_t$$ via $$v_{\mathrm{blend}}^{\mathrm{C}}(\gamma) = (1 - \gamma)v_{\mathrm{dir}} + \gamma \hat{v}_t$$. Whenever the encounter lies in an opposing or oblique hemisphere ($$\hat{r}^\top v_t < 0$$):
 
 - In a collinear head-on pass ($$v_t = -\nu v_{\max}\hat{r}$$), $$v_{\mathrm{blend}}^{\mathrm{C}}(\gamma^\star) = 0$$ at $$\gamma^\star = \frac{1}{1+\nu} \in (\tfrac{1}{2}, 1)$$, triggering an **instantaneous $$180^\circ$$ command reversal**.
 - Across any geometry, as $$\gamma \to 1^-$$ under ideal velocity tracking, the instantaneous slant-range rate becomes:
@@ -184,7 +184,7 @@ $$
 
 Because $$\lVert v_t \rVert_2 < v_{\max}$$, $$\dot{R} > 0$$ (**active range opening!**) whenever $$\hat{r}^\top \hat{v}_t < 0$$, and $$\dot{R} = 0$$ (stalled closure) whenever $$\hat{v}_t \perp \hat{r}$$.
 
-> **The Kalman paradox in VEDIC-C:** Proposition 2 explains a striking empirical anomaly in our benchmark — pairing the conference guidance law with a *cleaner* Kalman velocity estimate (`VEDIC-C (CV-KF)`) actually *lowers* capture rate from 37.3% to 30.1% compared to noisy finite differencing. Smoother $$\hat{v}_t$$ drives the pursuer more coherently into the repulsive $$\dot{R} > 0$$ turn-away regime!
+> **The Kalman paradox in VEDIC-C:** Proposition 2 explains a striking empirical anomaly in our benchmark — pairing the conference guidance law with a _cleaner_ Kalman velocity estimate (`VEDIC-C (CV-KF)`) actually _lowers_ capture rate from 37.3% to 30.1% compared to noisy finite differencing. Smoother $$\hat{v}_t$$ drives the pursuer more coherently into the repulsive $$\dot{R} > 0$$ turn-away regime!
 
 ### 3. Finite-difference noise amplification and transport latency
 
@@ -340,23 +340,23 @@ return v_cmd
 
 ## Experimental evaluation: 23,000+ Monte Carlo and 12-state SE(3) 6-DOF trials
 
-We benchmarked VEDIC-X using common random numbers against **Pure Pursuit (CV-KF)**, **PN ($$N=4$$, CV-KF)**, **APN ($$N=4$$, CA-KF)**, **VEDIC-C (FD-EMA)** [SPACE 2026], and **VEDIC-C (CV-KF)**. Nominal physical parameters model an agile 1.5 kg interceptor ($$v_{\max} = 20.0\text{ m/s}$$, $$v_{z,\max} = 8.0\text{ m/s}$$, $$\theta_{\lim} = 45^\circ$$, $$a_{\max} = 9.81\text{ m/s}^2$$, $$\tau_v = 0.35\text{ s}$$, $$\tau_a = 0.12\text{ s}$$, $$f_g = 20\text{ Hz}$$, $$\Delta_{\mathrm{lat}} = 80\text{ ms}$$, $$p_{\mathrm{drop}} = 5\%$$) pursuing evaders at $$\nu = 0.60$$ ($$12\text{ m/s}$$, $$a_{t,\max} = 6.0\text{ m/s}^2$$) uniformly sampled across all $$360^\circ$$ encounter aspects at a strict **$$R_{\mathrm{cap}} = 1.0\text{ m}$$** continuous-time capture radius across five evasive target classes: *Straight (with 3-D vertical weave)*, *Sustained Turn*, *Sinusoidal Weave*, *Poisson Bang-Bang Jink*, and *Adversarial Reactive Break-Turn*.
+We benchmarked VEDIC-X using common random numbers against **Pure Pursuit (CV-KF)**, **PN ($$N=4$$, CV-KF)**, **APN ($$N=4$$, CA-KF)**, **VEDIC-C (FD-EMA)** [SPACE 2026], and **VEDIC-C (CV-KF)**. Nominal physical parameters model an agile 1.5 kg interceptor ($$v_{\max} = 20.0\text{ m/s}$$, $$v_{z,\max} = 8.0\text{ m/s}$$, $$\theta_{\lim} = 45^\circ$$, $$a_{\max} = 9.81\text{ m/s}^2$$, $$\tau_v = 0.35\text{ s}$$, $$\tau_a = 0.12\text{ s}$$, $$f_g = 20\text{ Hz}$$, $$\Delta_{\mathrm{lat}} = 80\text{ ms}$$, $$p_{\mathrm{drop}} = 5\%$$) pursuing evaders at $$\nu = 0.60$$ ($$12\text{ m/s}$$, $$a_{t,\max} = 6.0\text{ m/s}^2$$) uniformly sampled across all $$360^\circ$$ encounter aspects at a strict **$$R_{\mathrm{cap}} = 1.0\text{ m}$$** continuous-time capture radius across five evasive target classes: _Straight (with 3-D vertical weave)_, _Sustained Turn_, _Sinusoidal Weave_, _Poisson Bang-Bang Jink_, and _Adversarial Reactive Break-Turn_.
 
 ### Main 15,000-trial Monte Carlo benchmark (2,500 trials per law)
 
-| Guidance & Estimator | Straight (%) | Turn (%) | Weave (%) | Jink (%) | Break (%) | Overall $$P_{\mathrm{cap}}$$ (%) | Med. $$d_{\mathrm{fp}}$$ (m) | P90 $$d_{\mathrm{fp}}$$ (m) | Med. $$t_c$$ (s) | Med. Effort ($$\text{m}^2/\text{s}^3$$) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Pure Pursuit (CV-KF) | 99.8 | 61.8 | 69.0 | 62.2 | 0.0 | 58.6 | 4.37 | 11.63 | 14.86 | 1661 |
-| PN, $$N = 4$$ (CV-KF) | 95.6 | 38.8 | 64.6 | 33.6 | 13.6 | 49.2 | 1.03 | 6.89 | 8.80 | 331 |
-| APN, $$N = 4$$ (CA-KF) | 89.0 | 42.8 | 43.8 | 25.2 | 33.4 | 46.8 | 1.09 | 5.77 | 8.62 | 838 |
-| VEDIC-C (FD-EMA) [SPACE '26] | 77.8 | 9.0 | 41.2 | 50.8 | 7.8 | 37.3 | 1.98 | 5.40 | 11.87 | 2162 |
-| VEDIC-C (CV-KF) | 44.4 | 11.4 | 34.4 | 52.4 | 8.0 | 30.1 | 2.69 | 5.08 | 12.90 | 2683 |
-| **VEDIC-X (Proposed)** | **100.0** | **91.0** | **97.4** | **95.0** | **96.2** | **95.9** | **0.89** | **2.78** | **12.38** | **784** |
+| Guidance & Estimator         | Straight (%) | Turn (%) | Weave (%) | Jink (%) | Break (%) | Overall $$P_{\mathrm{cap}}$$ (%) | Med. $$d_{\mathrm{fp}}$$ (m) | P90 $$d_{\mathrm{fp}}$$ (m) | Med. $$t_c$$ (s) | Med. Effort ($$\text{m}^2/\text{s}^3$$) |
+| ---------------------------- | ------------ | -------- | --------- | -------- | --------- | -------------------------------- | ---------------------------- | --------------------------- | ---------------- | --------------------------------------- |
+| Pure Pursuit (CV-KF)         | 99.8         | 61.8     | 69.0      | 62.2     | 0.0       | 58.6                             | 4.37                         | 11.63                       | 14.86            | 1661                                    |
+| PN, $$N = 4$$ (CV-KF)        | 95.6         | 38.8     | 64.6      | 33.6     | 13.6      | 49.2                             | 1.03                         | 6.89                        | 8.80             | 331                                     |
+| APN, $$N = 4$$ (CA-KF)       | 89.0         | 42.8     | 43.8      | 25.2     | 33.4      | 46.8                             | 1.09                         | 5.77                        | 8.62             | 838                                     |
+| VEDIC-C (FD-EMA) [SPACE '26] | 77.8         | 9.0      | 41.2      | 50.8     | 7.8       | 37.3                             | 1.98                         | 5.40                        | 11.87            | 2162                                    |
+| VEDIC-C (CV-KF)              | 44.4         | 11.4     | 34.4      | 52.4     | 8.0       | 30.1                             | 2.69                         | 5.08                        | 12.90            | 2683                                    |
+| **VEDIC-X (Proposed)**       | **100.0**    | **91.0** | **97.4**  | **95.0** | **96.2**  | **95.9**                         | **0.89**                     | **2.78**                    | **12.38**        | **784**                                 |
 
 Key takeaways from the 15,000-run benchmark:
 
 - **Dominant capture across every maneuver class:** VEDIC-X achieves **95.9% overall sub-meter capture** (95% Wilson CI: $$[95.1\%, 96.6\%]$$), outperforming PP (58.6%), PN (49.2%), APN (46.8%), and VEDIC-C (37.3%). Against adversarial reactive break-turns — where PP collapses to 0.0%, PN to 13.6%, APN to 33.4%, and VEDIC-C to 7.8% — VEDIC-X sustains **96.2%** capture.
-- **Tightest first-pass accuracy + multi-pass recovery at 64% lower effort:** When missile-style PN/APN miss on their high-closing-speed pass, lateral saturation prevents turnaround within 40 s. VEDIC-X achieves the tightest first-pass miss distribution (median $$d_{\mathrm{fp}} = 0.89\text{ m}$$, P90 $$2.78\text{ m}$$) *and* rapidly re-establishes an Apollonius collision triangle if a violent Poisson jink perturbs the first pass, while expending **64% less median control effort** than VEDIC-C (`784` vs. `2162` $$\text{m}^2/\text{s}^3$$).
+- **Tightest first-pass accuracy + multi-pass recovery at 64% lower effort:** When missile-style PN/APN miss on their high-closing-speed pass, lateral saturation prevents turnaround within 40 s. VEDIC-X achieves the tightest first-pass miss distribution (median $$d_{\mathrm{fp}} = 0.89\text{ m}$$, P90 $$2.78\text{ m}$$) _and_ rapidly re-establishes an Apollonius collision triangle if a violent Poisson jink perturbs the first pass, while expending **64% less median control effort** than VEDIC-C (`784` vs. `2162` $$\text{m}^2/\text{s}^3$$).
 
 ### Parametric robustness across off-nominal envelopes
 
@@ -366,15 +366,15 @@ Key takeaways from the 15,000-run benchmark:
 
 ### Component-wise ablation study (1,000 maneuvering trials)
 
-| Variant | Overall $$P_{\mathrm{cap}}$$ (%) | 1st-Pass Hit (%) | Med. $$d_{\mathrm{fp}}$$ (m) | P90 $$d_{\mathrm{fp}}$$ (m) | Med. Effort ($$\text{m}^2/\text{s}^3$$) |
-| --- | --- | --- | --- | --- | --- |
-| **VEDIC-X (Full)** | **95.1** | **47.9** | **1.04** | **2.72** | **907** |
-| w/o Singer accel. (CV-KF) | 94.5 | 35.6 | 1.41 | 4.65 | 783 |
-| w/o Apollonius TTI (1-FP) | 95.2 | 44.1 | 1.17 | 3.05 | 956 |
-| w/o Terminal phase ($$\gamma \equiv 0$$) | 94.8 | 47.5 | 1.04 | 2.71 | 924 |
-| Conf. full-vel. blend (Eq. 20) | 42.2 | 20.2 | 2.08 | 4.23 | 2935 |
-| w/o Lag feedforward ($$\tau_v \hat{a}_t = 0$$) | 94.5 | 46.8 | 1.07 | 2.76 | 940 |
-| w/o Latency comp. ($$\Delta_{\mathrm{lat}}$$) | 98.9 | 44.6 | 1.10 | 2.57 | 919 |
+| Variant                                        | Overall $$P_{\mathrm{cap}}$$ (%) | 1st-Pass Hit (%) | Med. $$d_{\mathrm{fp}}$$ (m) | P90 $$d_{\mathrm{fp}}$$ (m) | Med. Effort ($$\text{m}^2/\text{s}^3$$) |
+| ---------------------------------------------- | -------------------------------- | ---------------- | ---------------------------- | --------------------------- | --------------------------------------- |
+| **VEDIC-X (Full)**                             | **95.1**                         | **47.9**         | **1.04**                     | **2.72**                    | **907**                                 |
+| w/o Singer accel. (CV-KF)                      | 94.5                             | 35.6             | 1.41                         | 4.65                        | 783                                     |
+| w/o Apollonius TTI (1-FP)                      | 95.2                             | 44.1             | 1.17                         | 3.05                        | 956                                     |
+| w/o Terminal phase ($$\gamma \equiv 0$$)       | 94.8                             | 47.5             | 1.04                         | 2.71                        | 924                                     |
+| Conf. full-vel. blend (Eq. 20)                 | 42.2                             | 20.2             | 2.08                         | 4.23                        | 2935                                    |
+| w/o Lag feedforward ($$\tau_v \hat{a}_t = 0$$) | 94.5                             | 46.8             | 1.07                         | 2.76                        | 940                                     |
+| w/o Latency comp. ($$\Delta_{\mathrm{lat}}$$)  | 98.9                             | 44.6             | 1.10                         | 2.57                        | 919                                     |
 
 Reverting LOS-orthogonal terminal control back to the conference full-velocity blend triggers the single largest collapse — dropping overall capture from **95.1% to 42.2%** and more than tripling control effort (`2935` vs. `907`). Removing Singer maneuver displacement or exact Apollonius TTI degrades first-pass hit accuracy (`47.9%` $$\to$$ `35.6%` and `44.1%`) and inflates median first-pass miss distance (`1.04 m` $$\to$$ `1.41 m` and `1.17 m`).
 
@@ -382,12 +382,12 @@ Reverting LOS-orthogonal terminal control back to the conference full-velocity b
 
 To directly test actuator bandwidth, non-small-angle Euler kinematics, individual rotor saturation ($$f_{\max} = 8.0\text{ N}$$ per motor, $$\eta_{\mathrm{TW}} = 2.17$$), ESC spin-up lag ($$\tau_{\mathrm{mot}} = 0.05\text{ s}$$), and quadratic + parasitic drag ($$C_d = 0.47$$, $$A_{\mathrm{ref}} = 0.04\text{ m}^2$$, $$c_p = 0.02\text{ s}^{-1}$$), we ran 75 randomized all-aspect 6-DOF flights per guidance law across all five evader classes:
 
-| Guidance Law | $$P(R_{\min} \le 1.5\text{ m})$$ (%) | $$P(R_{\min} \le 2.5\text{ m})$$ (%) | Median $$R_{\min}$$ (m) | P90 $$R_{\min}$$ (m) |
-| --- | --- | --- | --- | --- |
-| PN, $$N = 4$$ (CV-KF) | 0.0 | 0.0 | 22.38 | 97.94 |
-| APN, $$N = 4$$ (CA-KF) | 0.0 | 1.3 | 25.61 | 79.67 |
-| VEDIC-C (FD) [SPACE '26] | 17.3 | 46.7 | 2.57 | 4.13 |
-| **VEDIC-X (Proposed)** | **40.0** | **78.7** | **1.73** | **3.38** |
+| Guidance Law             | $$P(R_{\min} \le 1.5\text{ m})$$ (%) | $$P(R_{\min} \le 2.5\text{ m})$$ (%) | Median $$R_{\min}$$ (m) | P90 $$R_{\min}$$ (m) |
+| ------------------------ | ------------------------------------ | ------------------------------------ | ----------------------- | -------------------- |
+| PN, $$N = 4$$ (CV-KF)    | 0.0                                  | 0.0                                  | 22.38                   | 97.94                |
+| APN, $$N = 4$$ (CA-KF)   | 0.0                                  | 1.3                                  | 25.61                   | 79.67                |
+| VEDIC-C (FD) [SPACE '26] | 17.3                                 | 46.7                                 | 2.57                    | 4.13                 |
+| **VEDIC-X (Proposed)**   | **40.0**                             | **78.7**                             | **1.73**                | **3.38**             |
 
 VEDIC-X cuts median 6-DOF closest approach by **32.9%** relative to VEDIC-C (`1.73 m` vs. `2.57 m`) and outperforms PN (`22.38 m`) and APN (`25.61 m`) by over an order of magnitude, achieving **78.7% capture within a 2.5 m net-deployment envelope**.
 
@@ -410,18 +410,18 @@ VEDIC-X cuts median 6-DOF closest approach by **32.9%** relative to VEDIC-C (`1.
 
 In the original IEEE SPACE 2026 paper and post below, three open engineering bottlenecks were called out explicitly — noisy state estimation without Kalman filtering, unmodeled roll/pitch actuator bandwidth, and high-aspect terminal geometry. The table below maps how each subsystem evolved from **VEDIC-C** to **VEDIC-X**:
 
-| Subsystem / Metric | VEDIC-C (IEEE SPACE 2026 Baseline) | VEDIC-X (Upgraded TAES Architecture) | Why It Matters |
-| --- | --- | --- | --- |
-| **Speed Ceiling $$v_{\max}$$** | Quadratic drag balance only ($$c_p = 0$$) | Exact quadratic + linear rotor-induced parasitic drag ($$c_p > 0$$) closed-form root | Prevents command over-saturation against real rotor profile drag |
-| **Time-to-Intercept (TTI)** | 1-step fixed-point iteration $$\Phi_L(\tau)$$ with ad hoc over-lead $$L = 1.05$$ | Exact closed-form **Apollonius quadratic root** $$\tau_{\mathrm{apo}}(r, \hat{v}_t)$$ (Theorem 1) | Eliminates up to 47.9% TTI truncation bias at $$\nu = 0.70$$ and 5% steady bias |
-| **Maneuver Lead Prediction** | Zero-acceleration straight-ray extrapolation ($$\hat{p}_t + \hat{v}_t \tau L$$) | **Bounded Singer Gauss–Markov** acceleration displacement $$\psi_{\tau_m}(\tau)\hat{a}_t$$ | Captures $$\tfrac{1}{2}\hat{a}_t\tau^2$$ short-range lead without quadratic long-range blow-up |
-| **Terminal Corridor Control** | Full-velocity vector blend $$(1-\gamma)v_{\mathrm{dir}} + \gamma\hat{v}_t$$ | **LOS-orthogonal decomposition** on $$\mathrm{span}(\hat{r}) \oplus \hat{r}^\perp$$ + lag feedforward $$\tau_v \hat{a}_t$$ | Eliminates $$180^\circ$$ head-on reversal singularity and $$\dot{R} > 0$$ range divergence |
-| **Stability Guarantees** | Uncoupled lateral Lyapunov decay under frozen zero-acceleration target | **Coupled finite-time range closure** + **Transverse ISS** under target jerk $$j_t$$ & lag $$\tau_v$$ | Explicit terminal error bound $$\tau_v^2 j_{t,\max}$$ and zero lag for constant-$$a_t$$ turns |
-| **Onboard State Estimator** | First-order finite difference + EMA smoothing, zero delay compensation | **Decoupled 3-state CA-KF** (range-scaled $$\sigma_k$$, 5% dropout coasting, exact $$\Delta_{\mathrm{lat}}$$ propagation) | Cuts 3-D position RMSE by $$>55\%$$ and velocity RMSE by $$65\%$$; sustains $$>92\%$$ capture at 200 ms delay |
-| **Embedded Compute Cost** | $$\mathcal{O}(1)$$ Simulink primitives | **$$< 140$$ scalar FLOPs** ($$\mathcal{O}(1)$$, zero matrix inversions, zero loops) | Drop-in compatible with 20–50 Hz Simulink Coder C/C++ PX4 companion deployment |
-| **Validation Fidelity** | 5 deterministic 3-DOF profiles, $$10.0\text{ m}$$ kill radius, $$0\text{ ms}$$ delay | **23,000+ randomized $$360^\circ$$ Monte Carlo runs** at **$$R_{\mathrm{cap}} = 1.0\text{ m}$$** + **300 full 12-state $$\mathrm{SE}(3)$$ 6-DOF flights** | Strict continuous-time sub-meter physical capture verification under realistic drag, ESC lag, and motor saturation |
-| **Sub-Meter All-Aspect Capture** | 37.3% overall (7.8% vs. reactive break-turns) | **95.9% overall** (**96.2%** vs. reactive break-turns) | $$+58.6$$ percentage-point gain across all $$360^\circ$$ aspects with **64% lower control effort** |
-| **12-State 6-DOF Closest Approach** | 2.57 m median (46.7% within 2.5 m) | **1.73 m median** (**78.7%** within 2.5 m net envelope) | 32.9% tighter rigid-body miss distance under full X-frame motor mixing and PID attitude loops |
+| Subsystem / Metric                  | VEDIC-C (IEEE SPACE 2026 Baseline)                                                   | VEDIC-X (Upgraded TAES Architecture)                                                                                                                      | Why It Matters                                                                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Speed Ceiling $$v_{\max}$$**      | Quadratic drag balance only ($$c_p = 0$$)                                            | Exact quadratic + linear rotor-induced parasitic drag ($$c_p > 0$$) closed-form root                                                                      | Prevents command over-saturation against real rotor profile drag                                                   |
+| **Time-to-Intercept (TTI)**         | 1-step fixed-point iteration $$\Phi_L(\tau)$$ with ad hoc over-lead $$L = 1.05$$     | Exact closed-form **Apollonius quadratic root** $$\tau_{\mathrm{apo}}(r, \hat{v}_t)$$ (Theorem 1)                                                         | Eliminates up to 47.9% TTI truncation bias at $$\nu = 0.70$$ and 5% steady bias                                    |
+| **Maneuver Lead Prediction**        | Zero-acceleration straight-ray extrapolation ($$\hat{p}_t + \hat{v}_t \tau L$$)      | **Bounded Singer Gauss–Markov** acceleration displacement $$\psi_{\tau_m}(\tau)\hat{a}_t$$                                                                | Captures $$\tfrac{1}{2}\hat{a}_t\tau^2$$ short-range lead without quadratic long-range blow-up                     |
+| **Terminal Corridor Control**       | Full-velocity vector blend $$(1-\gamma)v_{\mathrm{dir}} + \gamma\hat{v}_t$$          | **LOS-orthogonal decomposition** on $$\mathrm{span}(\hat{r}) \oplus \hat{r}^\perp$$ + lag feedforward $$\tau_v \hat{a}_t$$                                | Eliminates $$180^\circ$$ head-on reversal singularity and $$\dot{R} > 0$$ range divergence                         |
+| **Stability Guarantees**            | Uncoupled lateral Lyapunov decay under frozen zero-acceleration target               | **Coupled finite-time range closure** + **Transverse ISS** under target jerk $$j_t$$ & lag $$\tau_v$$                                                     | Explicit terminal error bound $$\tau_v^2 j_{t,\max}$$ and zero lag for constant-$$a_t$$ turns                      |
+| **Onboard State Estimator**         | First-order finite difference + EMA smoothing, zero delay compensation               | **Decoupled 3-state CA-KF** (range-scaled $$\sigma_k$$, 5% dropout coasting, exact $$\Delta_{\mathrm{lat}}$$ propagation)                                 | Cuts 3-D position RMSE by $$>55\%$$ and velocity RMSE by $$65\%$$; sustains $$>92\%$$ capture at 200 ms delay      |
+| **Embedded Compute Cost**           | $$\mathcal{O}(1)$$ Simulink primitives                                               | **$$< 140$$ scalar FLOPs** ($$\mathcal{O}(1)$$, zero matrix inversions, zero loops)                                                                       | Drop-in compatible with 20–50 Hz Simulink Coder C/C++ PX4 companion deployment                                     |
+| **Validation Fidelity**             | 5 deterministic 3-DOF profiles, $$10.0\text{ m}$$ kill radius, $$0\text{ ms}$$ delay | **23,000+ randomized $$360^\circ$$ Monte Carlo runs** at **$$R_{\mathrm{cap}} = 1.0\text{ m}$$** + **300 full 12-state $$\mathrm{SE}(3)$$ 6-DOF flights** | Strict continuous-time sub-meter physical capture verification under realistic drag, ESC lag, and motor saturation |
+| **Sub-Meter All-Aspect Capture**    | 37.3% overall (7.8% vs. reactive break-turns)                                        | **95.9% overall** (**96.2%** vs. reactive break-turns)                                                                                                    | $$+58.6$$ percentage-point gain across all $$360^\circ$$ aspects with **64% lower control effort**                 |
+| **12-State 6-DOF Closest Approach** | 2.57 m median (46.7% within 2.5 m)                                                   | **1.73 m median** (**78.7%** within 2.5 m net envelope)                                                                                                   | 32.9% tighter rigid-body miss distance under full X-frame motor mixing and PID attitude loops                      |
 
 {% endtab %}
 
@@ -433,7 +433,7 @@ In the original IEEE SPACE 2026 paper and post below, three open engineering bot
   <a class="vedic-pill" href="https://doi.org/10.1109/SPACE70111.2026.11741958" target="_blank" rel="noopener">DOI: 10.1109/SPACE70111.2026.11741958</a>
 </div>
 
-> **Archival Note:** Below is the complete original article and preliminary conference formulation (**VEDIC** / **VEDIC-C**) as published in *2026 IEEE Space, Aerospace and Defence Conference (SPACE)* ([IEEE Xplore](https://ieeexplore.ieee.org/document/11741958) · [DOI](https://doi.org/10.1109/SPACE70111.2026.11741958)), preserved in full so readers can trace the baseline 7-stage Stateflow architecture and Simulink digital-twin study alongside the upgraded **VEDIC-X** framework in the first tab.
+> **Archival Note:** Below is the complete original article and preliminary conference formulation (**VEDIC** / **VEDIC-C**) as published in _2026 IEEE Space, Aerospace and Defence Conference (SPACE)_ ([IEEE Xplore](https://ieeexplore.ieee.org/document/11741958) · [DOI](https://doi.org/10.1109/SPACE70111.2026.11741958)), preserved in full so readers can trace the baseline 7-stage Stateflow architecture and Simulink digital-twin study alongside the upgraded **VEDIC-X** framework in the first tab.
 
 Autonomous counter-drone interception is a deceptively hard problem. Everyone's first instinct is "just point the interceptor at the target and go faster" — but multirotors rarely have a speed advantage over each other, and classical missile guidance laws assume one. This post walks through **VEDIC** (Velocity-Extended Dynamic Interceptor Control), a purely kinematic guidance law I developed at [Creative Net](https://thecreativenet.in) for autonomous "Hunter-Killer" drone-on-drone interception, and the Simulink digital twin used to validate it.
 
@@ -564,7 +564,7 @@ Follow-on work is aimed at Extended Kalman Filtering for vision-based state esti
 
 - **Code Repository:** **[Dhruvacube/vedic](https://github.com/Dhruvacube/vedic)**
 - **VEDIC v1 — IEEE SPACE 2026 (VEDIC-C):** **[IEEE Xplore Document #11741958](https://ieeexplore.ieee.org/document/11741958)** · **DOI:** **[10.1109/SPACE70111.2026.11741958](https://doi.org/10.1109/SPACE70111.2026.11741958)**
-- **VEDIC v2 — Upgraded Journal Manuscript (VEDIC-X):** Submitted to *IEEE Transactions on Aerospace and Electronic Systems (TAES)*, Special Section on Extended Papers from IEEE SPACE 2026
+- **VEDIC v2 — Upgraded Journal Manuscript (VEDIC-X):** Submitted to _IEEE Transactions on Aerospace and Electronic Systems (TAES)_, Special Section on Extended Papers from IEEE SPACE 2026
 
 **Cite this work (Upgraded Journal Formulation & Published IEEE SPACE 2026 Precursor):**
 
